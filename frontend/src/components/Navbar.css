@@ -1,0 +1,665 @@
+/* Import Poppins font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==================== NAVBAR CONTAINER ==================== */
+.navbar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 70px;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+/* ==================== LOGO ==================== */
+.navbar-logo h2 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  cursor: pointer;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* ==================== NAVIGATION MENU ==================== */
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-item {
+  position: relative;
+}
+
+/* ==================== NAVBAR LINKS & DROPDOWN TRIGGER ==================== */
+.navbar-link {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 0;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.navbar-link:hover {
+  color: #667eea;
+}
+
+/* Dropdown trigger button */
+.dropdown-trigger {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.3s ease;
+  outline: none;
+}
+
+.dropdown-trigger:hover {
+  color: #667eea;
+}
+
+/* Dropdown arrow */
+.dropdown-arrow {
+  font-size: 10px;
+  margin-left: 5px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.dropdown:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* ==================== GRID DROPDOWN MENU ==================== */
+/* Perfect for many items (Destinations, Landmarks) */
+.dropdown-menu-grid {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 600px;
+  margin-top: 15px;
+  animation: fadeIn 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid #f0f0f0;
+  z-index: 1001;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* Custom Scrollbar for Grid Dropdown */
+.dropdown-menu-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-menu-grid::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.dropdown-menu-grid::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.dropdown-menu-grid::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Grid Item Styling */
+.grid-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  text-decoration: none;
+  color: #333;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.grid-item:hover {
+  background-color: #f8f9ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+.grid-item-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #f0f0f0;
+}
+
+.grid-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.grid-item:hover .grid-item-image img {
+  transform: scale(1.1);
+}
+
+.grid-item-content h4 {
+  margin: 0 0 2px 0;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: #333;
+}
+
+.grid-item-content p {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* ==================== HORIZONTAL DROPDOWN MENU ==================== */
+/* Perfect for categorized items (Explore TripCeylon) - HORIZONTAL LAYOUT */
+.dropdown-menu-horizontal {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 32px 40px;
+  width: 900px;
+  margin-top: 15px;
+  animation: fadeIn 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid #f0f0f0;
+  z-index: 1001;
+  display: flex;
+  gap: 40px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* Individual Category Column - Horizontal Layout */
+.category-column-horizontal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+}
+
+/* Category Header - Horizontal Layout */
+.category-header-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.category-icon-horizontal {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+  color: white;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.category-column-horizontal:hover .category-icon-horizontal {
+  transform: scale(1.1);
+}
+
+.category-title-horizontal {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  color: #333;
+}
+
+/* Subcategory List - Horizontal Layout */
+.subcategory-list-horizontal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subcategory-item-horizontal {
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+}
+
+.subcategory-item-horizontal:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.05) 100%);
+  color: #667eea;
+  transform: translateX(8px);
+  border-left: 3px solid #667eea;
+  padding-left: 20px;
+}
+
+/* Subcategory Item Description (optional) */
+.subcategory-desc {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* Custom Scrollbar for Horizontal Dropdown */
+.dropdown-menu-horizontal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-menu-horizontal::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.dropdown-menu-horizontal::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.dropdown-menu-horizontal::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* ==================== SIGN IN BUTTON ==================== */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.signin-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  outline: none;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.signin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.signin-btn:active {
+  transform: translateY(0);
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1200px) {
+  .dropdown-menu-horizontal {
+    width: 800px;
+    padding: 28px 32px;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dropdown-menu-grid {
+    width: 500px;
+  }
+  
+  .dropdown-menu-horizontal {
+    width: 700px;
+    padding: 24px 28px;
+    gap: 25px;
+  }
+  
+  .category-icon-horizontal {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+  
+  .category-title-horizontal {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 20px;
+  }
+
+  .navbar-menu {
+    gap: 20px;
+  }
+
+  .navbar-link {
+    font-size: 14px;
+  }
+
+  .dropdown-trigger {
+    font-size: 14px;
+  }
+
+  .dropdown-menu-grid {
+    width: 90vw;
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  
+  .dropdown-menu-horizontal {
+    width: 90vw;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+    max-height: 500px;
+  }
+  
+  .category-column-horizontal {
+    min-width: auto;
+  }
+  
+  .category-header-horizontal {
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+  
+  .category-icon-horizontal {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  
+  .category-title-horizontal {
+    font-size: 16px;
+  }
+  
+  .subcategory-item-horizontal {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+  
+  .subcategory-item-horizontal:hover {
+    padding-left: 18px;
+  }
+  
+  .grid-item-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .signin-btn {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-menu {
+    display: none;
+  }
+  
+  .navbar-logo h2 {
+    font-size: 22px;
+  }
+  
+  .signin-btn {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+.dropdown-trigger:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.signin-btn:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.dropdown-item:focus-visible,
+.subcategory-item-horizontal:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* ==================== DROPDOWN POSITIONING ==================== */
+/* Adjust dropdown position for first item */
+.navbar-menu > li:first-child .dropdown-menu-grid,
+.navbar-menu > li:first-child .dropdown-menu-horizontal {
+  left: 0;
+  transform: translateX(0);
+}
+
+/* Adjust dropdown position for second item */
+.navbar-menu > li:nth-child(2) .dropdown-menu-grid,
+.navbar-menu > li:nth-child(2) .dropdown-menu-horizontal {
+  left: 0;
+  transform: translateX(0);
+}
+
+/* Keep third dropdown centered */
+.navbar-menu > li:nth-child(3) .dropdown-menu-grid,
+.navbar-menu > li:nth-child(3) .dropdown-menu-horizontal {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Animation for left-aligned dropdowns */
+.navbar-menu > li:first-child .dropdown-menu-grid,
+.navbar-menu > li:first-child .dropdown-menu-horizontal,
+.navbar-menu > li:nth-child(2) .dropdown-menu-grid,
+.navbar-menu > li:nth-child(2) .dropdown-menu-horizontal {
+  animation: fadeInLeft 0.3s ease;
+}
+
+/* ─── USER MENU - Add this to your existing Navbar.css ─── */
+
+.user-avatar-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  padding: 6px 14px 6px 6px;
+  cursor: pointer;
+  color: white;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.user-avatar-btn:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.user-name-short {
+  font-weight: 600;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-wrapper {
+  position: relative;
+}
+
+.user-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  min-width: 220px;
+  z-index: 1000;
+  overflow: hidden;
+  animation: dropdownFadeIn 0.2s ease;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.user-dropdown-header {
+  padding: 16px;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+}
+
+.user-dropdown-name {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 0.95rem;
+  margin: 0 0 2px 0;
+}
+
+.user-dropdown-email {
+  color: #64748b;
+  font-size: 0.8rem;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-dropdown-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 0;
+}
+
+.user-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: #374151;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.15s ease;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.user-dropdown-item:hover {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.user-dropdown-logout {
+  color: #dc2626;
+}
+
+.user-dropdown-logout:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

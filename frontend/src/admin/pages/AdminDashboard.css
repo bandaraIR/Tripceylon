@@ -1,0 +1,181 @@
+/* src/admin/pages/AdminDashboard.css */
+
+/* ── Base ── */
+.admin-dashboard {
+  padding: 32px 36px;
+  background: #f8fafc;
+  min-height: 100vh;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #111827;
+}
+
+/* ── Header ── */
+.admin-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.admin-page-title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #111827;
+}
+
+.admin-page-sub {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.admin-badge {
+  background: #6366f1;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ── Stat Cards ── */
+.admin-cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.admin-card {
+  flex: 1;
+  min-width: 160px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.admin-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.admin-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.admin-card-icon--indigo { background: #eef2ff; }
+.admin-card-icon--amber  { background: #fffbeb; }
+.admin-card-icon--emerald{ background: #ecfdf5; }
+.admin-card-icon--rose   { background: #fff1f2; }
+
+.admin-card h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-card .value {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1;
+}
+
+.admin-card-trend {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-card-trend.up      { color: #10b981; }
+.admin-card-trend.down    { color: #ef4444; }
+.admin-card-trend.neutral { color: #9ca3af; }
+
+/* ── Chart Rows ── */
+.admin-charts-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-chart-box {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  flex: 1;
+  min-width: 260px;
+}
+
+.admin-chart-box--wide {
+  flex: 2;
+}
+
+.admin-chart-box--full {
+  flex: 1 1 100%;
+}
+
+.admin-chart-title {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.admin-chart-sub {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* ── States ── */
+.admin-error {
+  padding: 32px;
+  color: #ef4444;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.admin-loading {
+  padding: 32px;
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 20px 16px;
+  }
+
+  .admin-page-title {
+    font-size: 28px;
+  }
+
+  .admin-cards {
+    flex-direction: column;
+  }
+
+  .admin-chart-box--wide {
+    flex: 1 1 100%;
+  }
+}
